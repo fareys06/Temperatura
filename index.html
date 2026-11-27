@@ -1,0 +1,547 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AQUA ∞ | El viaje de una molécula</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-symbol">∞</span>
+            <span>AQUA<span class="logo-light">LAB</span></span>
+        </a>
+
+        <div class="nav-center">
+            <span class="nav-indicator"></span>
+            EXPLORACIÓN MOLECULAR
+        </div>
+
+        <div class="nav-right">
+            <span class="nav-label">EXPERIMENTO 001</span>
+            <span class="nav-number">H₂O</span>
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <!-- PRESENTACIÓN -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    <span>01</span>
+                    CIENCIA EN MOVIMIENTO
+                </div>
+
+                <h1>
+                    Una molécula.<br>
+                    <span>Mil formas de existir.</span>
+                </h1>
+
+                <p>
+                    ¿Qué sucede cuando el agua gana o pierde energía?
+                    Descúbrelo manipulando la temperatura y observando
+                    su transformación.
+                </p>
+
+                <a href="#laboratorio" class="explore-btn">
+                    Entrar al laboratorio <span>↓</span>
+                </a>
+
+            </div>
+
+            <div class="hero-art">
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="orbit orbit-three"></div>
+
+                <div class="molecule">
+                    <div class="atom atom-center"></div>
+                    <div class="atom atom-left"></div>
+                    <div class="atom atom-right"></div>
+                    <div class="bond bond-left"></div>
+                    <div class="bond bond-right"></div>
+                    <span class="molecule-text">H₂O</span>
+                </div>
+
+                <span class="orbit-label label-top">WATER / 001</span>
+                <span class="orbit-label label-bottom">MOLECULAR SYSTEM</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- LABORATORIO -->
+
+        <section class="laboratory" id="laboratorio">
+
+            <div class="section-header">
+                <div>
+                    <span class="section-label">02 — LABORATORIO DIGITAL</span>
+                    <h2>Controla la temperatura</h2>
+                </div>
+
+                <span class="live-status">
+                    <span></span> SISTEMA ACTIVO
+                </span>
+            </div>
+
+
+            <div class="lab-grid">
+
+                <!-- CONTROL -->
+
+                <article class="control-card">
+
+                    <div class="card-top">
+                        <span class="card-index">A / INPUT</span>
+                        <span class="card-icon">⌁</span>
+                    </div>
+
+                    <h3>Temperatura de entrada</h3>
+
+                    <p class="card-description">
+                        Introduce un valor o utiliza el control deslizante.
+                    </p>
+
+                    <label for="celsiusInput">TEMPERATURA EN CELSIUS</label>
+
+                    <div class="number-field">
+                        <input type="number" id="celsiusInput"
+                               value="25" step="0.1" min="-273.15">
+                        <span>°C</span>
+                    </div>
+
+                    <div class="range-info">
+                        <span>AJUSTE DE TEMPERATURA</span>
+                        <strong id="rangeNumber">25 °C</strong>
+                    </div>
+
+                    <input type="range" id="temperatureRange"
+                           min="-20" max="120" value="25" step="1">
+
+                    <div class="range-labels">
+                        <span>−20 °C</span>
+                        <span>120 °C</span>
+                    </div>
+
+                    <button id="calculateButton" class="calculate-button">
+                        ANALIZAR TEMPERATURA
+                        <span>↗</span>
+                    </button>
+
+                    <button id="resetButton" class="reset-button">
+                        ↺ Reiniciar experimento
+                    </button>
+
+                    <div class="preset-section">
+
+                        <span>ACCESO RÁPIDO</span>
+
+                        <div class="preset-buttons">
+                            <button data-value="-10">−10°</button>
+                            <button data-value="0">0°</button>
+                            <button data-value="25">25°</button>
+                            <button data-value="100">100°</button>
+                            <button data-value="120">120°</button>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- RESULTADOS -->
+
+                <article class="results-card">
+
+                    <div class="card-top">
+                        <span class="card-index">B / OUTPUT</span>
+                        <span class="card-icon">◈</span>
+                    </div>
+
+                    <h3>Lectura molecular</h3>
+
+                    <p class="card-description">
+                        Resultados generados según la temperatura seleccionada.
+                    </p>
+
+                    <div class="fahrenheit-box">
+
+                        <div>
+                            <span class="result-label">
+                                CONVERSIÓN A FAHRENHEIT
+                            </span>
+
+                            <div class="big-number">
+                                <span id="fahrenheitResult">77.0</span>
+                                <small>°F</small>
+                            </div>
+                        </div>
+
+                        <div class="temperature-icon">
+                            <span>🌡</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="water-result" id="waterResult"
+                         data-state="liquid">
+
+                        <div class="water-icon" id="waterIcon">◉</div>
+
+                        <div class="water-info">
+
+                            <span class="result-label">
+                                ESTADO IDENTIFICADO
+                            </span>
+
+                            <h4 id="waterState">LÍQUIDO</h4>
+
+                            <p id="waterDescription">
+                                El agua fluye y adopta la forma del recipiente.
+                            </p>
+
+                        </div>
+
+                        <span class="state-number" id="stateNumber">02</span>
+
+                    </div>
+
+
+                    <div class="formula-area">
+
+                        <span class="result-label">
+                            PROCESO MATEMÁTICO
+                        </span>
+
+                        <div class="formula">
+                            °F = (°C × 9/5) + 32
+                        </div>
+
+                        <div class="formula-operation" id="formulaOperation">
+                            (25 × 9/5) + 32 = 77 °F
+                        </div>
+
+                    </div>
+
+                    <div class="scientific-note">
+                        <span>i</span>
+                        <p>
+                            Cálculos realizados utilizando los puntos de
+                            cambio de estado del agua a presión atmosférica
+                            normal.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- GRAFICA -->
+
+        <section class="graph-section">
+
+            <div class="section-header graph-title">
+
+                <div>
+                    <span class="section-label">03 — EXPERIMENTO VISUAL</span>
+                    <h2>El recorrido del agua</h2>
+                    <p>
+                        Arrastra el punto luminoso sobre la curva para
+                        modificar la temperatura.
+                    </p>
+                </div>
+
+                <div class="drag-indicator">
+                    <span>✥</span> ARRASTRA EL PUNTO
+                </div>
+
+            </div>
+
+
+            <div class="graph-card">
+
+                <div class="graph-topline">
+                    <span>CURVA DE ENFRIAMIENTO</span>
+                    <span>INTERACCIÓN DIRECTA / ENABLED</span>
+                </div>
+
+                <div class="graph-container">
+
+                    <svg id="waterGraph"
+                         viewBox="0 0 700 390"
+                         preserveAspectRatio="xMidYMid meet">
+
+                        <defs>
+
+                            <linearGradient id="waterGradient"
+                                            x1="0" y1="0"
+                                            x2="1" y2="0">
+
+                                <stop offset="0%" stop-color="#ffad75"/>
+                                <stop offset="45%" stop-color="#47d8d1"/>
+                                <stop offset="100%" stop-color="#8c91ff"/>
+
+                            </linearGradient>
+
+                            <radialGradient id="pointGradient">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="45%" stop-color="#67fff0"/>
+                                <stop offset="100%" stop-color="#20a9b8"/>
+                            </radialGradient>
+
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="5" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+
+                        </defs>
+
+
+                        <!-- CUADRICULA -->
+
+                        <g class="grid">
+
+                            <line x1="80" y1="90" x2="640" y2="90"/>
+                            <line x1="80" y1="235" x2="640" y2="235"/>
+                            <line x1="80" y1="305" x2="640" y2="305"/>
+
+                            <line x1="180" y1="40" x2="180" y2="330"/>
+                            <line x1="350" y1="40" x2="350" y2="330"/>
+                            <line x1="520" y1="40" x2="520" y2="330"/>
+
+                        </g>
+
+
+                        <!-- EJES -->
+
+                        <path class="graph-axis"
+                              d="M80 35 V330 H655"/>
+
+                        <text class="axis-label" x="80" y="23">
+                            TEMPERATURA °C
+                        </text>
+
+                        <text class="axis-label" x="570" y="360">
+                            TIEMPO →
+                        </text>
+
+                        <text class="axis-number" x="30" y="95">100°</text>
+                        <text class="axis-number" x="48" y="240">0°</text>
+                        <text class="axis-number" x="30" y="310">−20°</text>
+
+
+                        <!-- REFERENCIAS DE TEMPERATURA -->
+
+                        <line class="reference-line"
+                              x1="80" y1="90" x2="640" y2="90"/>
+
+                        <line class="reference-line"
+                              x1="80" y1="235" x2="640" y2="235"/>
+
+
+                        <!-- CURVA -->
+
+                        <path id="coolingCurve"
+                              class="water-curve"
+                              d="M100 55 L175 90 L305 90 L400 235 L515 235 L585 305"/>
+
+
+                        <!-- ETIQUETAS -->
+
+                        <g class="graph-labels">
+
+                            <text x="105" y="48" fill="#ffad75">GAS</text>
+
+                            <text x="183" y="115">
+                                CONDENSACIÓN
+                            </text>
+
+                            <text x="310" y="160" fill="#47d8d1">
+                                LÍQUIDO
+                            </text>
+
+                            <text x="405" y="260">
+                                SOLIDIFICACIÓN
+                            </text>
+
+                            <text x="590" y="290" fill="#a5a3ff">
+                                SÓLIDO
+                            </text>
+
+                        </g>
+
+
+                        <!-- ZONAS INTERACTIVAS -->
+
+                        <path id="dragPath"
+                              d="M100 55 L175 90 L305 90 L400 235 L515 235 L585 305"
+                              fill="none"
+                              stroke="transparent"
+                              stroke-width="32"
+                              stroke-linecap="round"
+                              style="pointer-events:stroke;cursor:grab"/>
+
+
+                        <!-- INDICADOR DE TEMPERATURA -->
+
+                        <line id="pointGuide"
+                              class="point-guide"
+                              x1="350" y1="180"
+                              x2="350" y2="330"/>
+
+                        <circle id="waterPoint"
+                                class="water-point"
+                                cx="350" cy="160"
+                                r="11"
+                                filter="url(#glow)"
+                                tabindex="0"
+                                role="slider"
+                                aria-label="Temperatura del agua"
+                                aria-valuemin="-20"
+                                aria-valuemax="120"
+                                aria-valuenow="25"/>
+
+                        <text id="pointText"
+                              class="point-text"
+                              x="365" y="145">
+                            25 °C
+                        </text>
+
+                    </svg>
+
+                </div>
+
+
+                <div class="graph-footer">
+
+                    <div class="graph-status">
+                        <span class="status-circle"></span>
+                        <span id="graphStatus">
+                            TEMPERATURA ACTUAL: 25 °C
+                        </span>
+                    </div>
+
+                    <span class="graph-tip">
+                        Mueve el círculo para explorar la curva
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ETAPAS -->
+
+        <section class="molecule-section">
+
+            <div class="section-header">
+                <div>
+                    <span class="section-label">04 — EXPLORA LOS ESTADOS</span>
+                    <h2>¿En qué se transforma?</h2>
+                </div>
+            </div>
+
+
+            <div class="state-grid">
+
+                <button class="molecule-card gas-card"
+                        data-value="120">
+
+                    <span class="molecule-index">01</span>
+                    <span class="molecule-visual">☁</span>
+                    <span class="molecule-name">GASEOSO</span>
+                    <span class="molecule-description">
+                        Vapor de agua
+                    </span>
+                    <span class="molecule-action">EXPLORAR ↗</span>
+
+                </button>
+
+
+                <button class="molecule-card liquid-card"
+                        data-value="25">
+
+                    <span class="molecule-index">02</span>
+                    <span class="molecule-visual">◉</span>
+                    <span class="molecule-name">LÍQUIDO</span>
+                    <span class="molecule-description">
+                        Agua fluida
+                    </span>
+                    <span class="molecule-action">EXPLORAR ↗</span>
+
+                </button>
+
+
+                <button class="molecule-card solid-card"
+                        data-value="-10">
+
+                    <span class="molecule-index">03</span>
+                    <span class="molecule-visual">❄</span>
+                    <span class="molecule-name">SÓLIDO</span>
+                    <span class="molecule-description">
+                        Agua congelada
+                    </span>
+                    <span class="molecule-action">EXPLORAR ↗</span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PIE -->
+
+        <footer class="footer">
+
+            <div class="footer-logo">
+                AQUA <span>∞</span>
+            </div>
+
+            <p>
+                Cada cambio de temperatura cuenta una historia.
+            </p>
+
+            <span class="footer-credit">
+                LABORATORIO DIGITAL · H₂O
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <script src="app.js"></script>
+
+</body>
+</html>

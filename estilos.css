@@ -1,0 +1,1153 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --background: #071923;
+    --panel: #102832;
+    --panel-light: #15343e;
+    --turquoise: #55e0d2;
+    --blue: #43a9c4;
+    --coral: #ffad83;
+    --purple: #a5a3ff;
+    --white: #effafa;
+    --muted: #8caab1;
+    --border: rgba(128, 208, 211, 0.13);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--white);
+    font-family: "Manrope", sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ambient {
+    position: fixed;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: .12;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.ambient-one {
+    background: #28c4bd;
+    top: -230px;
+    right: -150px;
+}
+
+.ambient-two {
+    background: #5757d9;
+    bottom: -250px;
+    left: -170px;
+}
+
+
+/* NAVEGACIÓN */
+
+.navbar {
+    height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 7%;
+    border-bottom: 1px solid var(--border);
+    background: rgba(7, 25, 35, .88);
+    position: relative;
+    z-index: 5;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.logo-symbol {
+    color: var(--turquoise);
+    font-size: 35px;
+    line-height: 1;
+}
+
+.logo-light {
+    color: var(--turquoise);
+}
+
+.nav-center {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-indicator {
+    width: 7px;
+    height: 7px;
+    background: var(--turquoise);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--turquoise);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-label {
+    font-family: "DM Mono", monospace;
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.nav-number {
+    color: var(--turquoise);
+    border: 1px solid var(--border);
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* CONTENEDOR */
+
+.container {
+    max-width: 1220px;
+    padding: 0 30px;
+    margin: auto;
+}
+
+
+/* HERO */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 430px;
+    align-items: center;
+    min-height: 490px;
+    gap: 30px;
+}
+
+.hero-tag {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--turquoise);
+    margin-bottom: 24px;
+}
+
+.hero-tag span {
+    padding: 6px 9px;
+    background: rgba(85,224,210,.1);
+    border: 1px solid rgba(85,224,210,.25);
+    border-radius: 5px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 800;
+    line-height: 1.14;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    color: var(--turquoise);
+}
+
+.hero-content p {
+    max-width: 520px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 20px;
+}
+
+.explore-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 28px;
+    padding: 14px 20px;
+    background: var(--turquoise);
+    color: #09232c;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 11px;
+    border-radius: 6px;
+    transition: .25s;
+}
+
+.explore-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.explore-btn span {
+    font-size: 18px;
+}
+
+
+/* MOLECULA DECORATIVA */
+
+.hero-art {
+    height: 360px;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid rgba(85,224,210,.16);
+    border-radius: 50%;
+    animation: rotate 20s linear infinite;
+}
+
+.orbit-one {
+    width: 240px;
+    height: 240px;
+}
+
+.orbit-two {
+    width: 320px;
+    height: 320px;
+    border-style: dashed;
+    animation-duration: 35s;
+    animation-direction: reverse;
+}
+
+.orbit-three {
+    width: 390px;
+    height: 200px;
+    transform: rotate(-40deg);
+    animation-duration: 25s;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.molecule {
+    width: 170px;
+    height: 170px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.atom {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.atom-center {
+    width: 75px;
+    height: 75px;
+    background: radial-gradient(circle at 30% 25%, #a5fff1, #28bcb4 65%, #147e89);
+    box-shadow: 0 0 40px rgba(85,224,210,.5);
+}
+
+.atom-left,
+.atom-right {
+    width: 43px;
+    height: 43px;
+    background: radial-gradient(circle at 30% 25%, #ffffff, #91bce2 60%, #587db2);
+    top: 95px;
+}
+
+.atom-left {
+    left: 8px;
+}
+
+.atom-right {
+    right: 8px;
+}
+
+.bond {
+    position: absolute;
+    width: 65px;
+    height: 8px;
+    border-radius: 10px;
+    background: #5bcfc9;
+    top: 111px;
+    z-index: 1;
+}
+
+.bond-left {
+    left: 28px;
+    transform: rotate(30deg);
+}
+
+.bond-right {
+    right: 28px;
+    transform: rotate(-30deg);
+}
+
+.molecule-text {
+    position: relative;
+    z-index: 3;
+    color: #06232b;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.orbit-label {
+    position: absolute;
+    font-family: "DM Mono", monospace;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.label-top {
+    top: 35px;
+    right: 10px;
+}
+
+.label-bottom {
+    bottom: 25px;
+    left: 20px;
+}
+
+
+/* TITULOS */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-label,
+.card-index {
+    color: var(--turquoise);
+    font-family: "DM Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 1.8px;
+}
+
+.section-header h2 {
+    font-size: 25px;
+    letter-spacing: -1px;
+    margin-top: 8px;
+}
+
+.section-header p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+.live-status {
+    color: var(--turquoise);
+    font-family: "DM Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 9px 12px;
+    white-space: nowrap;
+}
+
+.live-status span,
+.status-circle {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--turquoise);
+    margin-right: 7px;
+    box-shadow: 0 0 10px var(--turquoise);
+}
+
+
+/* LABORATORIO */
+
+.laboratory {
+    padding-top: 20px;
+    scroll-margin-top: 20px;
+}
+
+.lab-grid {
+    display: grid;
+    grid-template-columns: .92fr 1.08fr;
+    gap: 18px;
+}
+
+.control-card,
+.results-card {
+    background: linear-gradient(145deg, #112e38, #0d252f);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 25px;
+    min-width: 0;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-icon {
+    color: var(--turquoise);
+    font-size: 25px;
+}
+
+.control-card h3,
+.results-card h3 {
+    font-size: 19px;
+    margin-top: 18px;
+}
+
+.card-description {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 7px;
+    line-height: 1.7;
+}
+
+.control-card label {
+    display: block;
+    color: var(--muted);
+    font-family: "DM Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 28px;
+    margin-bottom: 9px;
+}
+
+.number-field {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(85,224,210,.25);
+    background: rgba(4,19,26,.45);
+    border-radius: 8px;
+    padding: 0 15px;
+}
+
+.number-field:focus-within {
+    border-color: var(--turquoise);
+    box-shadow: 0 0 15px rgba(85,224,210,.1);
+}
+
+.number-field input {
+    width: 100%;
+    min-width: 0;
+    color: white;
+    background: transparent;
+    border: 0;
+    outline: none;
+    font: 500 27px "DM Mono", monospace;
+}
+
+.number-field span {
+    color: var(--turquoise);
+    font: 500 16px "DM Mono", monospace;
+}
+
+.range-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    color: var(--muted);
+    font: 9px "DM Mono", monospace;
+    letter-spacing: .5px;
+}
+
+.range-info strong {
+    color: var(--turquoise);
+}
+
+#temperatureRange {
+    width: 100%;
+    accent-color: var(--turquoise);
+    cursor: pointer;
+    margin: 17px 0 5px;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font: 9px "DM Mono", monospace;
+}
+
+.calculate-button {
+    width: 100%;
+    height: 49px;
+    background: var(--turquoise);
+    color: #06252b;
+    border: none;
+    border-radius: 7px;
+    font-weight: 800;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 27px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.calculate-button span {
+    font-size: 17px;
+    margin-left: 10px;
+}
+
+.calculate-button:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+.reset-button {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 10px;
+    padding: 13px;
+    cursor: pointer;
+}
+
+.reset-button:hover {
+    color: var(--turquoise);
+}
+
+.preset-section {
+    border-top: 1px solid var(--border);
+    margin-top: 12px;
+    padding-top: 17px;
+}
+
+.preset-section > span {
+    color: var(--muted);
+    font: 9px "DM Mono", monospace;
+    letter-spacing: 1px;
+}
+
+.preset-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.preset-buttons button {
+    background: rgba(85,224,210,.07);
+    border: 1px solid var(--border);
+    color: var(--turquoise);
+    padding: 8px 11px;
+    border-radius: 5px;
+    font: 10px "DM Mono", monospace;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.preset-buttons button:hover {
+    background: var(--turquoise);
+    color: #06252b;
+}
+
+
+/* RESULTADOS */
+
+.fahrenheit-box {
+    background: linear-gradient(110deg, rgba(85,224,210,.09), rgba(113,122,255,.07));
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 20px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.result-label {
+    display: block;
+    color: var(--muted);
+    font: 9px "DM Mono", monospace;
+    letter-spacing: 1px;
+}
+
+.big-number {
+    font: 500 clamp(34px, 4vw, 49px) "DM Mono", monospace;
+    color: white;
+    margin-top: 8px;
+    letter-spacing: -2px;
+    word-break: break-word;
+}
+
+.big-number small {
+    color: var(--turquoise);
+    font-size: 18px;
+}
+
+.temperature-icon {
+    width: 54px;
+    height: 54px;
+    background: rgba(85,224,210,.1);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+}
+
+.water-result {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 15px;
+    padding: 18px;
+    border: 1px solid rgba(85,224,210,.2);
+    background: rgba(85,224,210,.055);
+    border-radius: 9px;
+    position: relative;
+    transition: .35s;
+}
+
+.water-icon {
+    flex: 0 0 50px;
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    background: rgba(85,224,210,.14);
+    color: var(--turquoise);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+}
+
+.water-info {
+    min-width: 0;
+}
+
+.water-info h4 {
+    font-size: 18px;
+    color: var(--turquoise);
+    margin-top: 5px;
+}
+
+.water-info p {
+    font-size: 10px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.state-number {
+    margin-left: auto;
+    color: rgba(85,224,210,.4);
+    font: 20px "DM Mono", monospace;
+    align-self: flex-start;
+}
+
+.water-result[data-state="gas"] {
+    background: rgba(255,173,131,.08);
+    border-color: rgba(255,173,131,.3);
+}
+
+.water-result[data-state="gas"] .water-icon {
+    background: rgba(255,173,131,.14);
+    color: var(--coral);
+}
+
+.water-result[data-state="gas"] h4 {
+    color: var(--coral);
+}
+
+.water-result[data-state="solid"] {
+    background: rgba(165,163,255,.08);
+    border-color: rgba(165,163,255,.3);
+}
+
+.water-result[data-state="solid"] .water-icon {
+    background: rgba(165,163,255,.15);
+    color: var(--purple);
+}
+
+.water-result[data-state="solid"] h4 {
+    color: var(--purple);
+}
+
+.water-result[data-state="transition"] {
+    background: rgba(255,216,129,.08);
+    border-color: rgba(255,216,129,.3);
+}
+
+.water-result[data-state="transition"] .water-icon {
+    background: rgba(255,216,129,.15);
+    color: #ffd881;
+}
+
+.water-result[data-state="transition"] h4 {
+    color: #ffd881;
+}
+
+.formula-area {
+    border-top: 1px solid var(--border);
+    margin-top: 17px;
+    padding-top: 17px;
+}
+
+.formula {
+    font: 500 15px "DM Mono", monospace;
+    color: var(--turquoise);
+    margin-top: 10px;
+}
+
+.formula-operation {
+    color: var(--muted);
+    font: 10px "DM Mono", monospace;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+.scientific-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.scientific-note > span {
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 18px;
+    border-radius: 50%;
+    background: rgba(85,224,210,.13);
+    color: var(--turquoise);
+    font-size: 10px;
+}
+
+.scientific-note p {
+    font-size: 9px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+
+/* GRAFICA */
+
+.graph-section {
+    margin-top: 55px;
+}
+
+.graph-title {
+    align-items: center;
+}
+
+.drag-indicator {
+    border: 1px solid rgba(85,224,210,.2);
+    border-radius: 5px;
+    padding: 10px 13px;
+    color: var(--turquoise);
+    font: 9px "DM Mono", monospace;
+    letter-spacing: .8px;
+    white-space: nowrap;
+}
+
+.drag-indicator span {
+    font-size: 15px;
+    margin-right: 7px;
+}
+
+.graph-card {
+    background: linear-gradient(145deg, #102a35, #0b202b);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    overflow: hidden;
+}
+
+.graph-topline,
+.graph-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font: 9px "DM Mono", monospace;
+    color: var(--muted);
+    letter-spacing: .8px;
+}
+
+.graph-topline span:last-child {
+    color: var(--turquoise);
+}
+
+.graph-container {
+    width: 100%;
+    margin-top: 15px;
+    position: relative;
+    touch-action: none;
+}
+
+.graph-container svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.grid line {
+    stroke: rgba(133,187,192,.1);
+    stroke-width: 1;
+    stroke-dasharray: 4 7;
+}
+
+.graph-axis {
+    fill: none;
+    stroke: #78969e;
+    stroke-width: 1.5;
+}
+
+.axis-label {
+    font: 10px "DM Mono", monospace;
+    fill: #8caab1;
+    letter-spacing: .8px;
+}
+
+.axis-number {
+    font: 10px "DM Mono", monospace;
+    fill: #9ab2b7;
+}
+
+.reference-line {
+    stroke: rgba(85,224,210,.25);
+    stroke-width: 1;
+    stroke-dasharray: 5 5;
+}
+
+.water-curve {
+    fill: none;
+    stroke: url(#waterGradient);
+    stroke-width: 4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.graph-labels text {
+    font: 700 10px "DM Mono", monospace;
+    fill: #9ab4bb;
+    letter-spacing: .5px;
+}
+
+.point-guide {
+    stroke: var(--turquoise);
+    stroke-width: 1;
+    stroke-dasharray: 5 6;
+    opacity: .65;
+    pointer-events: none;
+}
+
+.water-point {
+    fill: url(#pointGradient);
+    stroke: white;
+    stroke-width: 2.5;
+    cursor: grab;
+    touch-action: none;
+    transition: cx .15s, cy .15s;
+}
+
+.water-point:active {
+    cursor: grabbing;
+}
+
+.water-point:focus {
+    outline: none;
+    stroke: var(--coral);
+    stroke-width: 4;
+}
+
+.point-text {
+    fill: var(--turquoise);
+    font: 700 13px "DM Mono", monospace;
+    pointer-events: none;
+}
+
+.graph-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.graph-status {
+    color: var(--turquoise);
+}
+
+.status-circle {
+    width: 6px;
+    height: 6px;
+}
+
+.graph-tip {
+    color: var(--muted);
+}
+
+
+/* TARJETAS DE ESTADOS */
+
+.molecule-section {
+    margin-top: 55px;
+}
+
+.state-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.molecule-card {
+    position: relative;
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: linear-gradient(145deg, #112c37, #0d202b);
+    padding: 24px;
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.molecule-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--turquoise);
+    box-shadow: 0 15px 30px rgba(0,0,0,.2);
+}
+
+.molecule-index {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    color: #55737c;
+    font: 11px "DM Mono", monospace;
+}
+
+.molecule-visual {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 15px;
+    font-size: 29px;
+    margin-bottom: 20px;
+}
+
+.gas-card .molecule-visual {
+    background: rgba(255,173,131,.12);
+    color: var(--coral);
+}
+
+.liquid-card .molecule-visual {
+    background: rgba(85,224,210,.12);
+    color: var(--turquoise);
+}
+
+.solid-card .molecule-visual {
+    background: rgba(165,163,255,.12);
+    color: var(--purple);
+}
+
+.molecule-name {
+    display: block;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.molecule-description {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.molecule-action {
+    display: block;
+    color: var(--turquoise);
+    font: 9px "DM Mono", monospace;
+    margin-top: 22px;
+    letter-spacing: 1px;
+}
+
+
+/* PIE DE PÁGINA */
+
+.footer {
+    margin-top: 65px;
+    padding: 23px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer-logo {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.footer-logo span {
+    color: var(--turquoise);
+    font-size: 23px;
+}
+
+.footer p,
+.footer-credit {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.footer-credit {
+    font-family: "DM Mono", monospace;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+
+    .hero {
+        grid-template-columns: 1fr 300px;
+    }
+
+    .lab-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width:650px) {
+
+    .navbar {
+        padding: 0 17px;
+    }
+
+    .nav-center,
+    .nav-label {
+        display: none;
+    }
+
+    .container {
+        padding: 0 17px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 50px;
+        gap: 0;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+        letter-spacing: -2px;
+    }
+
+    .hero-art {
+        height: 300px;
+    }
+
+    .section-header h2 {
+        font-size: 21px;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .control-card,
+    .results-card {
+        padding: 19px;
+    }
+
+    .graph-section,
+    .molecule-section {
+        margin-top: 40px;
+    }
+
+    .graph-card {
+        padding: 12px;
+    }
+
+    .graph-topline {
+        font-size: 7px;
+    }
+
+    .graph-labels text {
+        font-size: 9px;
+    }
+
+    .drag-indicator {
+        font-size: 8px;
+    }
+
+    .state-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .molecule-card {
+        padding: 18px;
+    }
+
+    .footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
